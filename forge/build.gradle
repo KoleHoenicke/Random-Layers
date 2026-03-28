@@ -1,0 +1,87 @@
+plugins {
+	id 'java'
+	id 'architectury-plugin'
+	id 'dev.architectury.loom'
+	id 'maven-publish'
+}
+
+base {
+	archivesName = "${project.archives_base_name}-forge-${project.minecraft_version}"
+}
+
+def artifactBaseName = "${project.archives_base_name}-forge-${project.minecraft_version}"
+def forgeMajorVersion = project.forge_version.tokenize(".")[0].toInteger()
+def forgeLoaderRange = project.findProperty("forge_loader_range") ?: "[${forgeMajorVersion},${forgeMajorVersion + 1})"
+
+repositories {
+	maven {
+		name = 'Forge'
+		url = 'https://maven.minecraftforge.net/'
+	}
+}
+
+sourceSets {
+	main {
+		java.srcDirs += project(":common").file("src/main/java")
+		resources.srcDirs += project(":common").file("src/main/resources")
+	}
+}
+
+architectury {
+	forge()
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	mappings "net.fabricmc:yarn:${project.yarn_mappings}:v2"
+	forge "net.minecraftforge:forge:${project.minecraft_version}-${project.forge_version}"
+}
+
+processResources {
+	inputs.property "version", project.version
+	inputs.property "minecraft_version", project.minecraft_version
+	inputs.property "forge_loader_range", forgeLoaderRange
+
+	filesMatching("META-INF/mods.toml") {
+		expand(
+			"version": project.version,
+			"minecraft_version": project.minecraft_version,
+			"forge_loader_range": forgeLoaderRange
+		)
+	}
+}
+
+tasks.withType(org.gradle.api.tasks.bundling.AbstractArchiveTask).configureEach {
+	if (name in ["jar", "sourcesJar", "remapJar", "remapSourcesJar"]) {
+		archiveBaseName.set(artifactBaseName)
+	}
+}
+
+java {
+	withSourcesJar()
+	sourceCompatibility = JavaVersion.VERSION_17
+	targetCompatibility = JavaVersion.VERSION_17
+}
+
+jar {
+	manifest {
+		attributes(
+			"MixinConfigs": "randomlayers.mixins.json"
+		)
+	}
+	from(rootProject.file("LICENSE")) {
+		rename { "${it}_${project.base.archivesName.get()}"}
+	}
+}
+
+publishing {
+	publications {
+		create("mavenJava", MavenPublication) {
+			artifactId = "${project.archives_base_name}-forge-${project.minecraft_version}"
+			from components.java
+		}
+	}
+
+	repositories {
+	}
+}

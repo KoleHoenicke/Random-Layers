@@ -1,0 +1,78 @@
+# Source-of-truth matrix for supported and planned lanes.
+
+[[lane]]
+id = "1.20.1-fabric"
+minecraft = "1.20.1"
+loader = "fabric"
+status = "active"
+
+[[lane]]
+id = "1.20.1-forge"
+minecraft = "1.20.1"
+loader = "forge"
+status = "active"
+loader_major_range = "47.x"
+
+[[lane]]
+id = "1.20.1-neoforge"
+minecraft = "1.20.1"
+loader = "neoforge"
+status = "active"
+notes = "legacy net.neoforged:forge line (47.x)"
+
+[[lane]]
+id = "1.20.2-fabric"
+minecraft = "1.20.2"
+loader = "fabric"
+status = "active"
+
+[[lane]]
+id = "1.20.2-forge"
+minecraft = "1.20.2"
+loader = "forge"
+status = "active"
+loader_major_range = "48.x"
+
+[[lane]]
+id = "1.20.2-neoforge"
+minecraft = "1.20.2"
+loader = "neoforge"
+status = "active"
+notes = "net.neoforged:neoforge line (20.2.x)"
+
+[[lane]]
+id = "1.21.x-fabric"
+minecraft = "1.21.x"
+loader = "fabric"
+status = "planned"
+
+[[lane]]
+id = "1.21.x-forge-neoforge"
+minecraft = "1.21.x"
+loader = "forge_or_neoforge"
+status = "planned"
+
+[[lane]]
+id = "1.18.2-forge"
+minecraft = "1.18.2"
+loader = "forge"
+status = "planned"
+
+[[lane]]
+id = "1.16.5-forge"
+minecraft = "1.16.5"
+loader = "forge"
+status = "planned"
+
+[[lane]]
+id = "1.12.2-forge"
+minecraft = "1.12.2"
+loader = "forge"
+status = "planned"
+
+[[lane]]
+id = "1.8.9-forge"
+minecraft = "1.8.9"
+loader = "forge"
+status = "planned"
+notes = "legacy special-case lane"

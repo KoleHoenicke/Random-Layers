@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "randomlayers",
+  "version": "${version}",
+  "name": "Random Layers",
+  "description": "A world generation mod where each Y-level (height) is made of a single randomly selected block type across the entire world",
+  "authors": [
+    "Kole Hoenicke"
+  ],
+  "contact": {
+    "homepage": "https://kole.work"
+  },
+  "license": "MIT",
+  "icon": "assets/randomlayers/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "dev.kolehoenicke.randomlayers.RandomLayers"
+    ],
+    "modmenu": [
+      "dev.kolehoenicke.randomlayers.integration.RandomLayersModMenuIntegration"
+    ]
+  },
+  "mixins": [
+    "randomlayers.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": "${fabric_loader_range}",
+    "minecraft": "${minecraft_dependency_range}",
+    "java": ">=17",
+    "fabric-api": "${fabric_api_range}"
+  },
+  "suggests": {
+    "modmenu": "*",
+    "cloth-config": "*"
+  }
+}

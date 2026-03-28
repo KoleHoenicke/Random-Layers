@@ -10,28 +10,135 @@ jobs:
   build:
     strategy:
       matrix:
-        # Use these Java versions
-        java: [
-          21,    # Current Java LTS
-        ]
+        target:
+          - name: fabric-1.20.1
+            loader: fabric
+            java: 21
+            minecraft_version: 1.20.1
+            yarn_mappings: 1.20.1+build.10
+            fabric_loader_version: 0.15.11
+            fabric_version: 0.92.2+1.20.1
+            forge_version: 47.4.18
+            forge_loader_range: "[47,48)"
+            neoforge_version: 1.20.1-47.1.106
+            neoforge_loader_range: "[47,48)"
+            neoforge_artifact: forge
+            neoforge_loader_mod_id: forge
+            loom_platform: neoforge
+            build_task: :fabric:clean :fabric:build
+            artifact_path: fabric/build/libs/
+          - name: forge-1.20.1
+            loader: forge
+            java: 21
+            minecraft_version: 1.20.1
+            yarn_mappings: 1.20.1+build.10
+            fabric_loader_version: 0.15.11
+            fabric_version: 0.92.2+1.20.1
+            forge_version: 47.4.18
+            forge_loader_range: "[47,48)"
+            neoforge_version: 1.20.1-47.1.106
+            neoforge_loader_range: "[47,48)"
+            neoforge_artifact: forge
+            neoforge_loader_mod_id: forge
+            loom_platform: neoforge
+            build_task: :forge:clean :forge:build
+            artifact_path: forge/build/libs/
+          - name: neoforge-1.20.1
+            loader: neoforge
+            java: 21
+            minecraft_version: 1.20.1
+            yarn_mappings: 1.20.1+build.10
+            fabric_loader_version: 0.15.11
+            fabric_version: 0.92.2+1.20.1
+            forge_version: 47.4.18
+            forge_loader_range: "[47,48)"
+            neoforge_version: 1.20.1-47.1.106
+            neoforge_loader_range: "[47,48)"
+            neoforge_artifact: forge
+            neoforge_loader_mod_id: forge
+            loom_platform: forge
+            build_task: :neoforge:clean :neoforge:build
+            artifact_path: neoforge/build/libs/
+          - name: fabric-1.20.2
+            loader: fabric
+            java: 21
+            minecraft_version: 1.20.2
+            yarn_mappings: 1.20.2+build.4
+            fabric_loader_version: 0.15.11
+            fabric_version: 0.91.6+1.20.2
+            forge_version: 48.0.30
+            forge_loader_range: "[48,49)"
+            neoforge_version: 20.2.93
+            neoforge_loader_range: "[20.2,20.3)"
+            neoforge_artifact: neoforge
+            neoforge_loader_mod_id: neoforge
+            loom_platform: neoforge
+            build_task: :fabric:clean :fabric:build
+            artifact_path: fabric/build/libs/
+          - name: forge-1.20.2
+            loader: forge
+            java: 21
+            minecraft_version: 1.20.2
+            yarn_mappings: 1.20.2+build.4
+            fabric_loader_version: 0.15.11
+            fabric_version: 0.91.6+1.20.2
+            forge_version: 48.0.30
+            forge_loader_range: "[48,49)"
+            neoforge_version: 20.2.93
+            neoforge_loader_range: "[20.2,20.3)"
+            neoforge_artifact: neoforge
+            neoforge_loader_mod_id: neoforge
+            loom_platform: neoforge
+            build_task: :forge:clean :forge:build
+            artifact_path: forge/build/libs/
+          - name: neoforge-1.20.2
+            loader: neoforge
+            java: 21
+            minecraft_version: 1.20.2
+            yarn_mappings: 1.20.2+build.4
+            fabric_loader_version: 0.15.11
+            fabric_version: 0.91.6+1.20.2
+            forge_version: 48.0.30
+            forge_loader_range: "[48,49)"
+            neoforge_version: 20.2.93
+            neoforge_loader_range: "[20.2,20.3)"
+            neoforge_artifact: neoforge
+            neoforge_loader_mod_id: neoforge
+            loom_platform: neoforge
+            build_task: :neoforge:clean :neoforge:build
+            artifact_path: neoforge/build/libs/
     runs-on: ubuntu-22.04
     steps:
       - name: checkout repository
         uses: actions/checkout@v4
       - name: validate gradle wrapper
         uses: gradle/wrapper-validation-action@v2
-      - name: setup jdk ${{ matrix.java }}
+      - name: setup jdk ${{ matrix.target.java }}
         uses: actions/setup-java@v4
         with:
-          java-version: ${{ matrix.java }}
+          java-version: ${{ matrix.target.java }}
           distribution: 'microsoft'
       - name: make gradle wrapper executable
         run: chmod +x ./gradlew
       - name: build
-        run: ./gradlew build
+        run: |
+          ./gradlew --configure-on-demand ${{ matrix.target.build_task }} \
+            -Pminecraft_version=${{ matrix.target.minecraft_version }} \
+            -Pyarn_mappings=${{ matrix.target.yarn_mappings }} \
+            -Ploader_version=${{ matrix.target.fabric_loader_version }} \
+            -Pfabric_version=${{ matrix.target.fabric_version }} \
+            -Pforge_version=${{ matrix.target.forge_version }} \
+            -Pneoforge_version=${{ matrix.target.neoforge_version }} \
+            -Pforge_loader_range='${{ matrix.target.forge_loader_range }}' \
+            -Pneoforge_loader_range='${{ matrix.target.neoforge_loader_range }}' \
+            -Pneoforge_artifact=${{ matrix.target.neoforge_artifact }} \
+            -Pneoforge_loader_mod_id=${{ matrix.target.neoforge_loader_mod_id }} \
+            -Ploom.platform=${{ matrix.target.loom_platform }} \
+            -Pminecraft_dependency_range="~${{ matrix.target.minecraft_version }}" \
+            -Pfabric_loader_range=">=${{ matrix.target.fabric_loader_version }}" \
+            -Pfabric_api_range=">=${{ matrix.target.fabric_version }}"
       - name: capture build artifacts
-        if: ${{ matrix.java == '21' }} # Only upload artifacts built from latest java
         uses: actions/upload-artifact@v4
         with:
-          name: Artifacts
-          path: build/libs/
+          name: Artifacts-${{ matrix.target.name }}
+          path: ${{ matrix.target.artifact_path }}

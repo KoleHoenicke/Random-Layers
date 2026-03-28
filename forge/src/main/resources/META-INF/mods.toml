@@ -1,0 +1,26 @@
+modLoader = "javafml"
+loaderVersion = "${forge_loader_range}"
+license = "MIT"
+
+[[mods]]
+modId = "randomlayers"
+version = "${version}"
+displayName = "Random Layers"
+authors = "Kole Hoenicke"
+description = '''
+Transforms world generation into deterministic block layers by Y-level.
+'''
+
+[[dependencies.randomlayers]]
+modId = "forge"
+mandatory = true
+versionRange = "${forge_loader_range}"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.randomlayers]]
+modId = "minecraft"
+mandatory = true
+versionRange = "[${minecraft_version},1.21)"
+ordering = "NONE"
+side = "BOTH"
